@@ -22,20 +22,19 @@ A WebRTC-based screen sharing application designed for local network use. Share 
 
 ```
 share-screen/
-├── server/               # Signaling server
-│   ├── server.js        # WebSocket signaling implementation
-│   └── package.json
-├── client/              # React frontend
-│   ├── src/
-│   │   ├── components/
-│   │   │   ├── Broadcaster.jsx    # Broadcaster UI
-│   │   │   ├── Viewer.jsx         # Viewer UI
-│   │   │   └── RoomSelector.jsx   # Room selection
-│   │   ├── services/
-│   │   │   └── webrtc.js          # WebRTC service
-│   │   ├── App.jsx
-│   │   └── App.css
-│   └── package.json
+├── server.js            # WebSocket signaling server
+├── src/                 # React frontend
+│   ├── components/
+│   │   ├── Broadcaster.jsx    # Broadcaster UI
+│   │   ├── Viewer.jsx         # Viewer UI
+│   │   └── RoomSelector.jsx   # Room selection
+│   ├── services/
+│   │   └── webrtc.js          # WebRTC service
+│   ├── App.jsx
+│   └── App.css
+├── index.html
+├── vite.config.js
+├── package.json         # Single package for server + client
 └── README.md
 ```
 
@@ -54,39 +53,21 @@ git clone <repository-url>
 cd share-screen
 ```
 
-2. Install server dependencies:
+2. Install dependencies:
 ```bash
-cd server
-npm install
-```
-
-3. Install client dependencies:
-```bash
-cd ../client
 npm install
 ```
 
 ## Running the Application
 
-You need to run both the server and client:
-
-### Terminal 1 - Start the Signaling Server
+One command starts both the signaling server and the client:
 
 ```bash
-cd server
-npm start
-```
-
-The server will start on port 3001.
-
-### Terminal 2 - Start the Client
-
-```bash
-cd client
 npm run dev
 ```
 
-The client will start on port 5173 and will be accessible from other devices on your local network.
+- The signaling server starts on port 3001 (auto-restarts on changes).
+- The client starts on port 5173 with hot reload and is accessible from other devices on your local network.
 
 ## Usage
 
@@ -157,8 +138,7 @@ This error appears when the viewer cannot connect to the WebSocket signaling ser
 
 1. **Verify the signaling server is running**:
    ```bash
-   cd server
-   npm start
+   npm run dev
    ```
    You should see: "Signaling server running on port 3001"
 
@@ -205,20 +185,17 @@ This error appears when the viewer cannot connect to the WebSocket signaling ser
 ### Building for Production
 
 ```bash
-# Build client
-cd client
-npm run build
-
-# The built files will be in client/dist/
-# Serve them with any static file server
+npm run build   # builds the client into dist/
+npm start       # serves the built client AND signaling on port 3001
 ```
+
+With a `dist/` build present, the signaling server also serves the client, so the whole app runs on a single port: `http://<your-ip-address>:3001`.
 
 ### Running Tests
 
 Currently, no tests are implemented. To add tests:
 
 ```bash
-cd client
 npm install --save-dev vitest @testing-library/react
 ```
 

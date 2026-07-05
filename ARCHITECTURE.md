@@ -39,13 +39,13 @@ This document explains the architecture and technical implementation of the loca
 ### 1. Frontend (Client)
 
 **Technology**: React 19 + Vite
-**Location**: `/client`
+**Location**: `/src` (project root)
 **Port**: 5173
 
 #### Component Structure
 
 ```
-client/src/
+src/
 ├── components/
 │   ├── RoomSelector.jsx    # Entry point - role & room selection
 │   ├── Broadcaster.jsx     # Screen sharing interface
@@ -95,7 +95,7 @@ client/src/
 
 ### 2. WebRTC Service
 
-**Location**: `/client/src/services/webrtc.js`
+**Location**: `/src/services/webrtc.js`
 
 #### Class: WebRTCService
 
@@ -143,7 +143,7 @@ class WebRTCService {
 ### 3. Signaling Server
 
 **Technology**: Node.js + Express + WebSocket (ws library)
-**Location**: `/server/server.js`
+**Location**: `/server.js` (project root)
 **Port**: 3001
 
 #### Data Structures
@@ -485,25 +485,22 @@ Purpose: Help peers discover their public IP addresses for direct connection
 
 ```
 share-screen/
-├── server/
-│   ├── server.js           # WebSocket signaling server
-│   └── package.json        # Server dependencies
-├── client/
-│   ├── src/
-│   │   ├── components/
-│   │   │   ├── RoomSelector.jsx    # UI: Role & room selection
-│   │   │   ├── Broadcaster.jsx     # UI: Screen sharing
-│   │   │   └── Viewer.jsx          # UI: Stream viewing
-│   │   ├── services/
-│   │   │   └── webrtc.js          # WebRTC logic
-│   │   ├── App.jsx                # Main router
-│   │   ├── App.css                # Styles
-│   │   └── main.jsx               # Entry point
-│   ├── package.json               # Client dependencies
-│   └── vite.config.js             # Build configuration
+├── server.js                      # WebSocket signaling server
+├── src/
+│   ├── components/
+│   │   ├── RoomSelector.jsx       # UI: Role & room selection
+│   │   ├── Broadcaster.jsx        # UI: Screen sharing
+│   │   └── Viewer.jsx             # UI: Stream viewing
+│   ├── services/
+│   │   └── webrtc.js              # WebRTC logic
+│   ├── App.jsx                    # Main router
+│   ├── App.css                    # Styles
+│   └── main.jsx                   # Entry point
+├── index.html                     # Vite entry HTML
+├── vite.config.js                 # Build configuration
 ├── README.md                      # User documentation
 ├── ARCHITECTURE.md                # This file
-└── package.json                   # Root scripts
+└── package.json                   # Single package: server + client
 ```
 
 ## Extension Points

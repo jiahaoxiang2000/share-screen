@@ -2,6 +2,9 @@ import express from 'express';
 import { WebSocketServer } from 'ws';
 import cors from 'cors';
 import { createServer } from 'http';
+import { existsSync } from 'fs';
+import { fileURLToPath } from 'url';
+import path from 'path';
 
 const app = express();
 const PORT = process.env.PORT || 3001;
@@ -48,7 +51,7 @@ wss.on('connection', (ws) => {
       const message = JSON.parse(data.toString());
 
       switch (message.type) {
-        case 'join':
+        case 'join': {
           const { roomId, clientId, role } = message;
 
           if (!rooms.has(roomId)) {
@@ -78,6 +81,7 @@ wss.on('connection', (ws) => {
           }));
 
           break;
+        }
 
         case 'offer':
           // Forward offer to specific viewer
@@ -162,6 +166,16 @@ app.get('/health', (req, res) => {
     timestamp: new Date().toISOString()
   });
 });
+
+// Serve the built client when available (run `npm run build`, then `npm start`
+// hosts the whole app on this single port)
+const distPath = path.join(path.dirname(fileURLToPath(import.meta.url)), 'dist');
+if (existsSync(distPath)) {
+  app.use(express.static(distPath));
+  app.get('*', (req, res) => {
+    res.sendFile(path.join(distPath, 'index.html'));
+  });
+}
 
 server.listen(PORT, () => {
   console.log(`Signaling server running on port ${PORT}`);
